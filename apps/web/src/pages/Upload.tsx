@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
-import { parse, checkPattern, type Part } from '@smriti/parser';
-import PatternViewer from '../components/PatternViewer';
-import AssembledView from '../components/AssembledView';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import PatternPreview from '../components/PatternPreview';
+import { useParsedPattern } from '../lib/useParsedPattern';
+import { authClient } from '../lib/auth-client';
+import { api } from '../lib/api';
 
 const DRAFT_KEY = 'smriti-draft';
 const PLACEHOLDER = `R1: 6 sc in magic ring (6)
@@ -16,18 +18,17 @@ function readDraft(): string {
   }
 }
 
-// The parser's errors carry the line they happened on
-function errorLine(e: unknown): number | null {
-  if (typeof e !== 'object' || e === null || !('location' in e)) return null;
-  const { location } = e as { location?: { start?: { line?: number } } };
-  return location?.start?.line ?? null;
-}
-
-const partLabel = (p: Part) => `${p.name ?? 'Pattern'}${p.make > 1 ? ` ×${p.make}` : ''}`;
-
 export default function Upload() {
   const [text, setText] = useState(readDraft);
-  const [view, setView] = useState<number | 'assembled' | null>(null);
+  const { parts, error } = useParsedPattern(text);
+  const [searchParams] = useSearchParams();
+  const openId = searchParams.get('id');
+
+  const { data: session } = authClient.useSession();
+  const [title, setTitle] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState<string | null>(null); // id of the saved pattern
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   // Keep the draft in this browser so a refresh doesn't lose it
   useEffect(() => {
@@ -38,33 +39,39 @@ export default function Upload() {
     }
   }, [text]);
 
-  const result = useMemo(() => {
-    if (!text.trim()) return null;
-    try {
-      const parts: Part[] = parse(text);
-      return { parts: parts.map((p) => ({ ...p, checks: checkPattern(p.rounds) })), error: null };
-    } catch (e) {
-      const line = errorLine(e);
-      const message = e instanceof Error ? e.message : 'This pattern could not be read.';
-      return { parts: [], error: line ? `Line ${line}: ${message}` : message };
-    }
-  }, [text]);
+  // Opened from My patterns: load that saved pattern
+  useEffect(() => {
+    if (!openId || !session) return;
+    api.getPattern(openId).then(
+      (p) => {
+        setText(p.text);
+        setTitle(p.title);
+        setSaved(p.id);
+      },
+      (e: Error) => setSaveError(e.message),
+    );
+  }, [openId, session]);
 
-  const parts = result?.parts ?? [];
-  const textLines = text.split('\n');
   const mistakes = parts.flatMap((p) => p.checks.filter((c) => !c.ok).map((c) => ({ part: p, check: c })));
-  const ready = result && !result.error && parts.length > 0;
-
-  // Default view: assembled when there are several parts, otherwise the only part
-  const active = view === 'assembled' && parts.length > 1 ? 'assembled' : typeof view === 'number' && view < parts.length ? view : parts.length > 1 ? 'assembled' : 0;
-  const part = typeof active === 'number' ? parts[active] : undefined;
+  const ready = !error && parts.length > 0;
 
   async function handleFile(file: File) {
     setText(await file.text());
+    setSaved(null);
   }
 
-  const tab = (selected: boolean) =>
-    `rounded-full px-4 py-1.5 text-sm ${selected ? 'bg-stone-800 text-stone-50 dark:bg-stone-100 dark:text-stone-900' : 'border border-stone-300 dark:border-stone-700'}`;
+  async function handleSave() {
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const pattern = await api.createPattern({ title: title.trim() || 'Untitled pattern', text });
+      setSaved(pattern.id);
+    } catch (e) {
+      setSaveError(e instanceof Error ? e.message : 'Could not save.');
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.2fr]">
@@ -80,7 +87,10 @@ export default function Upload() {
         <textarea
           id="pattern-text"
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            setSaved(null);
+          }}
           placeholder={PLACEHOLDER}
           spellCheck={false}
           className="mt-4 h-72 w-full rounded-xl border border-stone-300 bg-white p-3 font-mono text-sm dark:border-stone-700 dark:bg-stone-900"
@@ -101,13 +111,19 @@ export default function Upload() {
             />
           </label>
           {text && (
-            <button onClick={() => setText('')} className="text-sm text-stone-500 underline underline-offset-4 dark:text-stone-400">
+            <button
+              onClick={() => {
+                setText('');
+                setSaved(null);
+              }}
+              className="text-sm text-stone-500 underline underline-offset-4 dark:text-stone-400"
+            >
               Clear
             </button>
           )}
         </div>
 
-        {result?.error && <p className="mt-4 text-sm text-red-600 dark:text-red-400">{result.error}</p>}
+        {error && <p className="mt-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
 
         {ready &&
           (mistakes.length ? (
@@ -121,37 +137,46 @@ export default function Upload() {
           ) : (
             <p className="mt-4 text-sm text-stone-500 dark:text-stone-400">All stitch counts match.</p>
           ))}
+
+        {ready && import.meta.env.VITE_AUTH_ENABLED === 'true' && (
+          <div className="mt-6 rounded-xl border border-stone-200 p-4 dark:border-stone-800">
+            {session ? (
+              saved ? (
+                <p className="text-sm">
+                  Saved.{' '}
+                  <Link to="/patterns" className="underline underline-offset-4">
+                    See your patterns
+                  </Link>
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  <input
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="Name this pattern"
+                    maxLength={120}
+                    className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm dark:border-stone-700 dark:bg-stone-900"
+                  />
+                  <button
+                    onClick={handleSave}
+                    disabled={saving}
+                    className="rounded-full bg-stone-800 px-5 py-2 text-sm text-stone-50 disabled:opacity-50 dark:bg-stone-100 dark:text-stone-900"
+                  >
+                    {saving ? 'Saving…' : 'Save'}
+                  </button>
+                </div>
+              )
+            ) : (
+              <p className="text-sm text-stone-500 dark:text-stone-400">Sign in to save this pattern and share it.</p>
+            )}
+            {saveError && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{saveError}</p>}
+          </div>
+        )}
       </div>
 
       <div className="min-w-0">
         {ready ? (
-          <div className="flex flex-col gap-4">
-            {parts.length > 1 && (
-              <div className="flex flex-wrap gap-2">
-                <button onClick={() => setView('assembled')} className={tab(active === 'assembled')}>
-                  Assembled
-                </button>
-                {parts.map((p, i) => (
-                  <button key={i} onClick={() => setView(i)} className={tab(active === i)}>
-                    {partLabel(p)}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {active === 'assembled' ? (
-              <AssembledView parts={parts} />
-            ) : (
-              part && (
-                <PatternViewer
-                  key={active}
-                  rounds={part.rounds}
-                  checks={part.checks}
-                  lines={part.rounds.map((r) => textLines[r.line - 1]?.trim() ?? '')}
-                />
-              )
-            )}
-          </div>
+          <PatternPreview parts={parts} text={text} />
         ) : (
           <div className="grid aspect-square w-full place-items-center rounded-2xl border border-dashed border-stone-300 text-stone-500 dark:border-stone-700 dark:text-stone-400">
             Your 3D preview shows up here.
