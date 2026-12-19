@@ -1,5 +1,5 @@
 export type StitchName = 'sc' | 'hdc' | 'dc' | 'inc' | 'dec' | 'ch' | 'slst';
-export type Place = 'magic-ring' | 'each' | null;
+export type Place = 'magic-ring' | 'each' | 'space' | 'same-space' | null;
 
 export interface StitchItem {
   kind: 'stitch';

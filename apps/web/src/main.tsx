@@ -8,6 +8,9 @@ import Patterns from './pages/Patterns';
 import Upload from './pages/Upload';
 import Lesson from './pages/Lesson';
 import './index.css';
+import Shared from './pages/Shared';
+import NotFound from './pages/NotFound';
+
 
 // Apply the saved theme (or the system one) before the first paint
 let saved: string | null = null;
@@ -23,12 +26,14 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />,
+    errorElement: <NotFound />,
     children: [
       { index: true, element: <Home /> },
       { path: 'foundations', element: <Foundations /> },
       { path: 'foundations/:slug', element: <Lesson /> },
       { path: 'patterns', element: <Patterns /> },
       { path: 'upload', element: <Upload /> },
+      { path: 'p/:slug', element: <Shared /> },
     ],
   },
 ]);

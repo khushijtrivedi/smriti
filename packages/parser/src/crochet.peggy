@@ -51,6 +51,8 @@ Stitch
 Place
   = "in"i _ ("magic ring"i / "mr"i) _ { return 'magic-ring'; }
   / "in"i _ ("each st"i / "each stitch"i) _ { return 'each'; }
+  / "in"i _ "same"i _ ("sp"i / "space"i) _ { return 'same-space'; }
+  / "in"i _ ("ch-sp"i / "ch sp"i / "corner sp"i / "corner space"i) _ { return 'space'; }
 
 Count = "(" _ n:Integer _ ")" { return n; }
 

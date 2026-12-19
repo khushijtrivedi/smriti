@@ -22,6 +22,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  patterns      Pattern[]
 
   @@unique([email])
   @@map("user")
@@ -73,4 +74,19 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Pattern {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  text      String
+  // set when the pattern is shared; null means private
+  shareSlug String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("pattern")
 }
