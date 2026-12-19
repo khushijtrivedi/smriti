@@ -7,7 +7,7 @@
     "db:studio": "prisma studio",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:generate": "prisma generate",
+       "db:generate": "prisma generate --no-hints",
     "db:migrate:create": "prisma migrate dev --create-only"
   },
   "dependencies": {

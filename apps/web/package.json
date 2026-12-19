@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @smriti/parser grammar && vite",
-    "build": "pnpm --filter @smriti/parser grammar && tsc -b && vite build",
+    "build": "pnpm --filter @smriti/api db:generate && pnpm --filter @smriti/parser grammar && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
