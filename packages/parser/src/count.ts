@@ -17,10 +17,9 @@ export function isFoundation(round: Round): boolean {
 
 // "3 ch, ..." at the start of a round stands in for the first stitch (2 ch = hdc, 3 ch = dc)
 export function turningChain(round: Round): number {
-  const first = round.items[0];
+  const first = round.items.find((it) => !(it.kind === 'stitch' && it.stitch === 'slst'));
   return first?.kind === 'stitch' && first.stitch === 'ch' && first.count >= 2 ? first.count : 0;
 }
-
 function chains(items: Item[]): number {
   return items.reduce((sum, it) => sum + (it.kind === 'repeat' ? chains(it.items) * it.times : it.count), 0);
 }
