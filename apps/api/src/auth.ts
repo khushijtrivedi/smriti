@@ -3,6 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./db.js";
 import { emailOTP } from "better-auth/plugins";
 import nodemailer from "nodemailer";
+import { otpEmail } from "./email.js";
 
 const mailer = nodemailer.createTransport({
   service: "gmail",
@@ -23,14 +24,17 @@ export const auth = betterAuth({
   },
   plugins: [
     emailOTP({
+      expiresIn: 600,
       sendVerificationOnSignUp: true,
       overrideDefaultEmailVerification: true,
-      async sendVerificationOTP({ email, otp }) {
+      async sendVerificationOTP({ email, otp, type }) {
+        const { subject, html, text } = otpEmail(type, otp);
         await mailer.sendMail({
           from: `Smriti <${process.env.GMAIL_USER}>`,
           to: email,
-          subject: "Your Smriti code",
-          text: `Your Smriti code is ${otp}`,
+          subject,
+          html,
+          text,
         });
       },
     }),

@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Link, Outlet } from 'react-router';
-import AccountMenu from './components/AccountMenu';
+import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router';
+import UserMenu from './components/UserMenu';
 
 export default function Layout() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
 
   function toggleTheme() {
     const next = !dark;
@@ -16,12 +19,32 @@ export default function Layout() {
     setDark(next);
   }
 
+  function goBack() {
+    const next = params.get('next');
+    if (next) return navigate(next); // login/signup/forgot: back to where the user came from
+    if (location.key === 'default') return navigate('/'); // opened directly, no history
+    navigate(-1);
+  }
+
   return (
     <div className="min-h-screen bg-stone-50 font-serif text-stone-800 dark:bg-stone-950 dark:text-stone-100">
       <header className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
-        <Link to="/" className="text-xl font-medium">
-          Smriti
-        </Link>
+        <div className="flex items-center gap-2">
+          {location.pathname !== '/' && (
+            <button
+              onClick={goBack}
+              aria-label="Go back"
+              className="grid h-9 w-9 place-items-center rounded-full hover:bg-stone-200 dark:hover:bg-stone-800"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+          )}
+          <Link to="/" className="text-xl font-medium">
+            Smriti
+          </Link>
+        </div>
 
         <div className="flex items-center gap-3">
           <nav className="hidden items-center gap-5 text-sm text-stone-600 sm:flex dark:text-stone-300">
@@ -56,7 +79,7 @@ export default function Layout() {
             )}
           </button>
 
-          {import.meta.env.VITE_AUTH_ENABLED === 'true' && <AccountMenu />}
+          {import.meta.env.VITE_AUTH_ENABLED === 'true' && <UserMenu />}
         </div>
       </header>
 
