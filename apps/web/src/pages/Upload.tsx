@@ -4,6 +4,7 @@ import PatternPreview from '../components/PatternPreview';
 import { useParsedPattern } from '../lib/useParsedPattern';
 import { authClient } from '../lib/auth-client';
 import { api } from '../lib/api';
+import AiConvert from '../components/AiConvert';
 
 const DRAFT_KEY = 'smriti-draft';
 const PLACEHOLDER = `R1: 6 sc in magic ring (6)
@@ -122,6 +123,14 @@ export default function Upload() {
             </button>
           )}
         </div>
+        <AiConvert
+          text={text}
+          unreadable={!!error}
+          onConverted={(t) => {
+            setText(t);
+            setSaved(null);
+          }}
+        />
 
         {error && <p className="mt-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
 
