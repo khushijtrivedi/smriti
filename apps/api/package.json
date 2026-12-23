@@ -17,6 +17,7 @@
     "@mastra/observability": "^1.25.3",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@smriti/parser": "workspace:*",
     "better-auth": "^1.7.28",
     "dotenv": "^18.0.10",
     "hono": "^4.13.23",

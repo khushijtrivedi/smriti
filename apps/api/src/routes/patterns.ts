@@ -2,8 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { auth } from '../auth.js';
 import { createPattern, deletePattern, getPattern, listPatterns, sharePattern, unsharePattern } from '../services/patterns.js';
-
-type User = typeof auth.$Infer.Session.user;
+import { requireUser, type User } from '../middleware/require-user.js';
 
 const PatternInput = z.object({
   title: z.string().trim().min(1).max(120),
@@ -12,14 +11,7 @@ const PatternInput = z.object({
 
 export const patterns = new Hono<{ Variables: { user: User } }>();
 
-// Every route here needs a signed-in user
-patterns.use('*', async (c, next) => {
-  const session = await auth.api.getSession({ headers: c.req.raw.headers });
-  if (!session) return c.json({ error: 'Sign in to save patterns.' }, 401);
-  c.set('user', session.user);
-  await next();
-});
-
+patterns.use('*', requireUser);
 patterns.get('/', async (c) => c.json(await listPatterns(c.get('user').id)));
 
 patterns.post('/', async (c) => {

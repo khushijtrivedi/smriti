@@ -1,4 +1,4 @@
-import type { Item, Round, RoundCheck, StitchName } from './type';
+import type { Item, Round, RoundCheck, StitchName } from './type.js';
 
 // stitches each instruction leaves on top of the round
 const MADE: Record<StitchName, number> = { sc: 1, hdc: 1, dc: 1, inc: 2, dec: 1, ch: 0, slst: 0 };
