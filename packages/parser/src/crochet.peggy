@@ -35,8 +35,8 @@ Repeat
     }
 
 Stitches
-  = n:(v:Integer _ { return v; })? stitch:Stitch _ place:Place? times:(_ "x"i _ t:Integer { return t; })? {
-      return { kind: 'stitch', stitch, count: (n ?? 1) * (times ?? 1), place: place ?? null };
+  = n:(v:Integer _ { return v; })? stitch:Stitch _ after:(v:Integer _ { return v; })? place:Place? times:(_ "x"i _ t:Integer { return t; })? {
+      return { kind: 'stitch', stitch, count: (n ?? after ?? 1) * (times ?? 1), place: place ?? null };
     }
 
 Stitch
