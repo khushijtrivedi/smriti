@@ -5,6 +5,7 @@ import { authClient } from "../lib/auth-client";
 export default function UserMenu() {
   const { data: session, isPending } = authClient.useSession();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
   const location = useLocation();
 
   if (isPending) return null;
@@ -27,15 +28,18 @@ export default function UserMenu() {
         aria-label="Account"
         className="grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800"
       >
-        {session.user.image ? (
+        {session.user.image && !imgFailed ? (
           <img
             src={session.user.image}
             alt=""
             referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
             className="h-full w-full object-cover"
           />
         ) : (
-          <span className="text-sm">{session.user.name.charAt(0)}</span>
+          <span className="text-sm font-medium uppercase">
+            {(session.user.name || session.user.email).charAt(0)}
+          </span>
         )}
       </button>
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { parse } from './crochet.js';
-import { checkPattern } from './count';
-import type { Part } from './type';
+import { parse } from '../crochet.js';
+import { checkPattern } from '../count';
+import type { Part } from '../type';
 
 const BALL = `R1: 6 sc in magic ring (6)
 R2: inc in each st (12)
