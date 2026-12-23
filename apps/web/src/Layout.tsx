@@ -28,7 +28,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-stone-50 font-serif text-stone-800 dark:bg-stone-950 dark:text-stone-100">
-      <header className="flex items-center justify-between border-b border-stone-200 px-6 py-4 dark:border-stone-800">
+      <header className="flex items-center justify-between gap-2 border-b border-stone-200 px-4 py-3 sm:px-6 sm:py-4 dark:border-stone-800">
         <div className="flex items-center gap-2">
           {location.pathname !== '/' && (
             <button
@@ -41,12 +41,12 @@ export default function Layout() {
               </svg>
             </button>
           )}
-          <Link to="/" className="text-xl font-medium">
+          <Link to="/" className="whitespace-nowrap text-xl font-medium">
             Smriti
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <nav className="hidden items-center gap-5 text-sm text-stone-600 sm:flex dark:text-stone-300">
             <Link to="/foundations" className="hover:text-stone-900 dark:hover:text-stone-50">
               Foundations
@@ -55,11 +55,12 @@ export default function Layout() {
               Patterns
             </Link>
           </nav>
+
           <Link
             to="/upload"
-            className="rounded-full bg-stone-800 px-4 py-1.5 text-sm text-stone-50 hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
+            className="shrink-0 whitespace-nowrap rounded-full bg-stone-800 px-3 py-1.5 text-sm text-stone-50 hover:bg-stone-700 sm:px-4 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-300"
           >
-            Upload your pattern
+            Upload<span className="hidden sm:inline"> your pattern</span>
           </Link>
 
           <button
@@ -83,7 +84,16 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="px-6 py-10">
+      <nav className="flex gap-5 border-b border-stone-200 px-4 py-2 text-sm text-stone-600 sm:hidden dark:border-stone-800 dark:text-stone-300">
+        <Link to="/foundations" className="hover:text-stone-900 dark:hover:text-stone-50">
+          Foundations
+        </Link>
+        <Link to="/patterns" className="hover:text-stone-900 dark:hover:text-stone-50">
+          Patterns
+        </Link>
+      </nav>
+
+      <main className="px-4 py-6 sm:px-6 sm:py-10">
         <Outlet />
       </main>
     </div>
