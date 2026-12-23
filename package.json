@@ -2,7 +2,7 @@
   "name": "smriti",
   "private": true,
   "scripts": {
-    "dev": "pnpm --parallel --filter @smriti/api --filter @smriti/web dev",
+    "dev": "pnpm --filter @smriti/parser build && pnpm --parallel --filter @smriti/api --filter @smriti/web dev",
     "db:up": "docker compose up -d",
     "build": "pnpm --filter @smriti/web build",
     "test": "pnpm --filter @smriti/parser test"

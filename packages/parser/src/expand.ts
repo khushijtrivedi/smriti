@@ -1,4 +1,4 @@
-import type { Item, StitchName } from './type';
+import type { Item, StitchName } from './type.js';
 
 export function expandItems(items: Item[], prev: number): StitchName[] {
   return items.flatMap((item) => {

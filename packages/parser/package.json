@@ -4,14 +4,19 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
   },
   "scripts": {
     "grammar": "peggy --format es --dts -o src/crochet.js src/crochet.peggy",
+    "build": "pnpm grammar && tsc -p tsconfig.build.json && cp src/crochet.js dist/crochet.js",
     "test": "pnpm grammar && vitest run"
   },
   "devDependencies": {
     "peggy": "^5.1.1",
+    "typescript": "~6.0.3",
     "vitest": "^5.0.5"
   }
 }
