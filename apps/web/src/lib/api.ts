@@ -13,6 +13,13 @@ export interface SharedPattern {
   updatedAt: string;
   author: string;
 }
+export interface ImportResult {
+  pattern: string;
+  notes: string[];
+  valid: boolean;
+  errors: string[];
+  attempts: number;
+}
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`/api${path}`, {
@@ -35,4 +42,6 @@ export const api = {
   sharePattern: (id: string) => request<{ slug: string }>(`/patterns/${id}/share`, { method: 'POST' }),
   unsharePattern: (id: string) => request<void>(`/patterns/${id}/share`, { method: 'DELETE' }),
   getShared: (slug: string) => request<SharedPattern>(`/share/${slug}`),
+  importPattern: (text: string) =>
+    request<ImportResult>('/import', { method: 'POST', body: JSON.stringify({ text }) }),
 };
