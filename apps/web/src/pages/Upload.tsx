@@ -124,6 +124,7 @@ export default function Upload() {
           )}
         </div>
         <AiConvert
+          key={text ? 'has-text' : 'empty'}
           text={text}
           unreadable={!!error}
           onConverted={(t) => {

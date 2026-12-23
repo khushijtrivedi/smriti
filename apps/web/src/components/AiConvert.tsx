@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { authClient } from '../lib/auth-client';
 import { api } from '../lib/api';
@@ -15,15 +15,6 @@ export default function AiConvert({ text, unreadable, onConverted }: Props) {
     const [error, setError] = useState<string | null>(null);
     const [result, setResult] = useState<{ notes: string[]; valid: boolean } | null>(null);
     const [before, setBefore] = useState<string | null>(null); // original text, for undo
-
-    // text cleared: forget the last conversion
-    useEffect(() => {
-        if (!text) {
-            setResult(null);
-            setBefore(null);
-            setError(null);
-        }
-    }, [text]);
 
     if (import.meta.env.VITE_AUTH_ENABLED !== 'true') return null;
 
