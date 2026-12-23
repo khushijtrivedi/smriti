@@ -23,6 +23,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   patterns      Pattern[]
+  aiImports     AiImport[]
 
   @@unique([email])
   @@map("user")
@@ -89,4 +90,16 @@ model Pattern {
 
   @@index([userId])
   @@map("pattern")
+}
+
+model AiImport {
+  id        String   @id @default(cuid())
+  userId    String
+  valid     Boolean
+  attempts  Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("ai_import")
 }
