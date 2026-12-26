@@ -3,7 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import { expandItems, type Round, type RoundCheck } from '@smriti/parser';
 import { placeStitches } from '../model/shape';
-   import PatternModel from '../model/PatternModel';
+import PatternModel from '../model/PatternModel';
 
 const NAMES: Record<string, string> = {
   sc: 'single crochet',
@@ -13,6 +13,8 @@ const NAMES: Record<string, string> = {
   dec: 'decrease',
   ch: 'chain',
   slst: 'slip stitch',
+  tr: 'treble crochet',
+  sk: 'skip',
 };
 
 interface Props {
@@ -66,12 +68,12 @@ export default function PatternViewer({ rounds, checks, lines }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div className="aspect-square w-full overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800">
-       <Canvas camera={{ position: [0, 3.2, dist], fov: 30 }}>
+        <Canvas camera={{ position: [0, 3.2, dist], fov: 30 }}>
           <hemisphereLight args={['#fffaf5', '#b8a59a', 0.9]} />
           <directionalLight position={[-4, 6, 5]} intensity={1.1} />
           <directionalLight position={[5, 1, -3]} intensity={0.3} />
-             <PatternModel stitches={model.stitches} height={model.height} sel={sel} step={step} />
-         <ContactShadows position-y={-model.height / 2 - 0.02} opacity={0.35} blur={2.5} scale={Math.max(6, model.height * 1.5)} />
+          <PatternModel stitches={model.stitches} height={model.height} sel={sel} step={step} />
+          <ContactShadows position-y={-model.height / 2 - 0.02} opacity={0.35} blur={2.5} scale={Math.max(6, model.height * 1.5)} />
           <OrbitControls enablePan={false} minDistance={6} maxDistance={Math.max(16, dist * 1.5)} autoRotate={!playing} autoRotateSpeed={0.5} />
         </Canvas>
       </div>
@@ -89,9 +91,8 @@ export default function PatternViewer({ rounds, checks, lines }: Props) {
             <li
               key={i}
               onClick={() => selectRound(i)}
-              className={`flex cursor-pointer flex-col gap-2 rounded-lg px-4 py-3 ${
-                i === sel ? 'bg-stone-200 dark:bg-stone-800' : 'border-b border-stone-200 dark:border-stone-800'
-              }`}
+              className={`flex cursor-pointer flex-col gap-2 rounded-lg px-4 py-3 ${i === sel ? 'bg-stone-200 dark:bg-stone-800' : 'border-b border-stone-200 dark:border-stone-800'
+                }`}
             >
               <div className="flex items-center gap-3">
                 <span className="w-10 text-stone-500 dark:text-stone-400">R{r.number}</span>
@@ -126,9 +127,8 @@ export default function PatternViewer({ rounds, checks, lines }: Props) {
                         setPlaying(false);
                         setStep(j);
                       }}
-                      className={`h-2.5 w-2.5 rounded-full border border-rose-300 ${
-                        j === step ? 'border-rose-700 bg-rose-700' : j < step ? 'bg-rose-300' : ''
-                      }`}
+                      className={`h-2.5 w-2.5 rounded-full border border-rose-300 ${j === step ? 'border-rose-700 bg-rose-700' : j < step ? 'bg-rose-300' : ''
+                        }`}
                     />
                   ))}
                 </div>

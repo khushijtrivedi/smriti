@@ -9,12 +9,14 @@ const HEIGHT: Record<StitchName, number> = {
   sc: 1,
   hdc: 1.5,
   dc: 2,
+  tr: 3,
   inc: 1,
   dec: 1,
   slst: 0.4,
   ch: 0.5,
+  sk: 0,
 };
-const REAL: StitchName[] = ["sc", "hdc", "dc"];
+const REAL: StitchName[] = ["sc", "hdc", "dc", "tr"];
 
 interface Loop {
   instr: number;
@@ -23,6 +25,8 @@ interface Loop {
 
 // every stitch that ends up on top of a round: which instruction made it, and how tall it is
 function loopsOf(round: Round, prev: number): Loop[] {
+  // a starting chain (R0) is just chains, not a turning chain standing in for a dc
+  if (isFoundation(round)) return expandItems(round.items, prev).map((kind, instr) => ({ instr, kind }));
   const instr = expandItems(round.items, prev);
   const loops: Loop[] = [];
   let i = 0;
@@ -32,7 +36,7 @@ function loopsOf(round: Round, prev: number): Loop[] {
   }
   if (instr[i] === "ch") {
     const turn = turningChain(round);
-    if (turn) loops.push({ instr: i, kind: turn === 2 ? "hdc" : "dc" });
+    if (turn) loops.push({ instr: i, kind: turn === 2 ? "hdc" : turn === 3 ? "dc" : "tr" });
     while (instr[i] === "ch") i++;
   }
   let last: StitchName | null = null;
@@ -46,7 +50,7 @@ function loopsOf(round: Round, prev: number): Loop[] {
       const kind = last ?? instr.slice(i).find((s) => REAL.includes(s)) ?? "sc";
       loops.push({ instr: i, kind });
       if (st === "inc") loops.push({ instr: i, kind });
-    } else {
+    } else if (st !== "sk") {
       loops.push({ instr: i, kind: st });
     }
   }
@@ -221,13 +225,33 @@ function placeRound(rounds: Round[], checks: RoundCheck[]) {
   };
 }
 
-// a round with corners ("3 dc in same sp") is worked flat as a square, like a granny square
-const usesCorners = (items: Item[]): boolean =>
-  items.some((it) =>
-    it.kind === "repeat" ? usesCorners(it.items) : it.place === "same-space",
-  );
+// runs of 2+ ch are corners; a single ch between groups stays on the side
+function cornerRuns(loops: Loop[]): [number, number][] {
+  const corners: [number, number][] = [];
+  for (let k = 0; k < loops.length; k++) {
+    let e = k;
+    while (loops[k].kind === "ch" && e + 1 < loops.length && loops[e + 1].kind === "ch") e++;
+    if (e > k) corners.push([k, e]);
+    k = e;
+  }
+  return corners;
+}
 
-function placeSquare(rounds: Round[], checks: RoundCheck[]) {
+// n corners around the centre, each side r away from it (n = 4 gives the same square as before)
+function polygon(n: number, r: number): Vector2[] {
+  const R = r / Math.cos(Math.PI / n);
+  return Array.from({ length: n }, (_, k) => {
+    const a = -Math.PI / 2 - Math.PI / n + (k * 2 * Math.PI) / n;
+    return new Vector2(R * Math.cos(a), R * Math.sin(a));
+  });
+}
+
+// how many corners the piece has: 4 for a granny square, 6 for a hexagon, 0 if none
+function cornerCount(rounds: Round[], checks: RoundCheck[]): number {
+  return Math.max(0, ...rounds.map((round, i) => cornerRuns(loopsOf(round, checks[i - 1]?.actual ?? 0)).length));
+}
+
+function placeSquare(rounds: Round[], checks: RoundCheck[], N: number) {
   const raw: {
     round: number;
     instr: number;
@@ -264,54 +288,23 @@ function placeSquare(rounds: Round[], checks: RoundCheck[]) {
       });
     };
 
-    // corner chains: runs of 2+ ch; a single ch between groups stays on the side
-    const corners: [number, number][] = [];
-    for (let k = 0; k < loops.length; k++) {
-      let e = k;
-      while (
-        loops[k].kind === "ch" &&
-        e + 1 < loops.length &&
-        loops[e + 1].kind === "ch"
-      )
-        e++;
-      if (e > k) corners.push([k, e]);
-      k = e;
-    }
-
-    const pts = [
-      new Vector2(-r, -r),
-      new Vector2(r, -r),
-      new Vector2(r, r),
-      new Vector2(-r, r),
-    ];
-    if (corners.length !== 4) {
-      sample(pts, loops.length).forEach(({ p, t, w }, k) =>
-        push(loops[k], p, t, w, h),
-      );
+    const corners = cornerRuns(loops);
+    const pts = polygon(N, r);
+    if (corners.length !== N) {
+      sample(pts, loops.length).forEach(({ p, t, w }, k) => push(loops[k], p, t, w, h));
     } else {
       // side k ends at corner k; the stitches before the first corner join the last ones as side 0
-      const sides = [0, 1, 2, 3].map((k) =>
+      const sides = pts.map((_, k) =>
         k === 0
-          ? [
-              ...loops.slice(corners[3][1] + 1),
-              ...loops.slice(0, corners[0][0]),
-            ]
+          ? [...loops.slice(corners[N - 1][1] + 1), ...loops.slice(0, corners[0][0])]
           : loops.slice(corners[k - 1][1] + 1, corners[k][0]),
       );
       sides.forEach((side, k) => {
         const a = pts[k],
-          b = pts[(k + 1) % 4];
+          b = pts[(k + 1) % N];
         const t = b.clone().sub(a).normalize();
         const w = a.distanceTo(b) / Math.max(side.length, 1);
-        side.forEach((lp, j) =>
-          push(
-            lp,
-            a.clone().lerp(b, (j + 0.5) / side.length),
-            t,
-            w,
-            H * HEIGHT[lp.kind],
-          ),
-        );
+        side.forEach((lp, j) => push(lp, a.clone().lerp(b, (j + 0.5) / side.length), t, w, H * HEIGHT[lp.kind]));
 
         // the corner chain sits on the corner, turned to face outward
         const [s, e] = corners[k];
@@ -320,14 +313,7 @@ function placeSquare(rounds: Round[], checks: RoundCheck[]) {
         loops
           .slice(s, e + 1)
           .forEach((lp, j) =>
-            push(
-              lp,
-              b.clone().addScaledVector(ct, (j - (e - s) / 2) * W * 0.6),
-              ct,
-              W * 0.6,
-              H * HEIGHT.ch,
-              h * Math.SQRT2,
-            ),
+            push(lp, b.clone().addScaledVector(ct, (j - (e - s) / 2) * W * 0.6), ct, W * 0.6, H * HEIGHT.ch, h / Math.cos(Math.PI / N)),
           );
       });
     }
@@ -349,9 +335,13 @@ function placeSquare(rounds: Round[], checks: RoundCheck[]) {
   return { stitches, height: 2 * r, radius: r, flat: true };
 }
 
+// "R0: 4 ch" closed into a ring that the next round is worked into (granny square), not a chain worked along like a petal
+const intoRing = (items: Item[]): boolean =>
+  items.some((it) => (it.kind === "repeat" ? intoRing(it.items) : it.place === "magic-ring"));
+
 export function placeStitches(rounds: Round[], checks: RoundCheck[]) {
-  if (rounds[0] && isFoundation(rounds[0])) return placeFlat(rounds, checks);
-  if (rounds.some((round) => usesCorners(round.items)))
-    return placeSquare(rounds, checks);
+  const corners = cornerCount(rounds, checks);
+  if (corners >= 3 && corners <= 8) return placeSquare(rounds, checks, corners);
+  if (rounds[0] && isFoundation(rounds[0]) && !intoRing(rounds[1]?.items ?? [])) return placeFlat(rounds, checks);
   return placeRound(rounds, checks);
 }

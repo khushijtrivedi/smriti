@@ -30,23 +30,31 @@ ItemList
 Item = Repeat / Stitches
 
 Repeat
-  = "[" _ items:ItemList _ "]" _ "x"i _ times:Integer {
-      return { kind: 'repeat', items, times };
+  = "[" _ items:ItemList _ "]" _ "x"i _ times:Integer loop:(_ l:LoopOnly { return l; })? {
+      return { kind: 'repeat', items, times, loop: loop ?? null };
     }
 
 Stitches
-  = n:(v:Integer _ { return v; })? stitch:Stitch _ after:(v:Integer _ { return v; })? place:Place? times:(_ "x"i _ t:Integer { return t; })? {
-      return { kind: 'stitch', stitch, count: (n ?? after ?? 1) * (times ?? 1), place: place ?? null };
+  = n:(v:Integer _ { return v; })? pre:(l:LoopOnly _ { return l; })? stitch:Stitch _ after:(v:Integer _ { return v; })? place:Place? post:(l:LoopOnly _ { return l; })? times:(_ "x"i _ t:Integer { return t; })? {
+      return { kind: 'stitch', stitch, count: (n ?? after ?? 1) * (times ?? 1), place: place ?? null, loop: pre ?? post ?? null };
     }
 
 Stitch
   = ("sl st"i / "slst"i) { return 'slst'; }
+  / ("sc2tog"i / "hdc2tog"i / "dc2tog"i / "invdec"i) { return 'dec'; }
   / "hdc"i { return 'hdc'; }
   / "sc"i  { return 'sc'; }
   / "dc"i  { return 'dc'; }
+  / "tr"i  { return 'tr'; }
   / "inc"i { return 'inc'; }
   / "dec"i { return 'dec'; }
   / "ch"i  { return 'ch'; }
+  / ("skip"i / "sk"i) { return 'sk'; }
+
+// back / front loop only: "sc in blo", "blo sc", "in back loop only"
+LoopOnly
+  = ("in"i _)? ("blo"i / "back loop"i "s"i? (_ "only"i)?) { return 'back'; }
+  / ("in"i _)? ("flo"i / "front loop"i "s"i? (_ "only"i)?) { return 'front'; }
 
 Place
   = "in"i _ ("magic ring"i / "mr"i) _ { return 'magic-ring'; }
