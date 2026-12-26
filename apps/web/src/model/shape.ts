@@ -1,5 +1,5 @@
 import { Matrix4, Vector2, Vector3 } from "three";
-import { expandItems, isFoundation, turningChain } from "@smriti/parser";
+import { expandItems, isFoundation, roundColors, turningChain } from "@smriti/parser";
 import type { Item, Round, RoundCheck, StitchName } from "@smriti/parser";
 import type { PlacedStitch } from "./type";
 
@@ -335,13 +335,18 @@ function placeSquare(rounds: Round[], checks: RoundCheck[], N: number) {
   return { stitches, height: 2 * r, radius: r, flat: true };
 }
 
-// "R0: 4 ch" closed into a ring that the next round is worked into (granny square), not a chain worked along like a petal
 const intoRing = (items: Item[]): boolean =>
-  items.some((it) => (it.kind === "repeat" ? intoRing(it.items) : it.place === "magic-ring"));
+  items.some((it) => (it.kind === "repeat" ? intoRing(it.items) : it.kind === "stitch" && it.place === "magic-ring"));
 
-export function placeStitches(rounds: Round[], checks: RoundCheck[]) {
+function layout(rounds: Round[], checks: RoundCheck[]) {
   const corners = cornerCount(rounds, checks);
   if (corners >= 3 && corners <= 8) return placeSquare(rounds, checks, corners);
   if (rounds[0] && isFoundation(rounds[0]) && !intoRing(rounds[1]?.items ?? [])) return placeFlat(rounds, checks);
   return placeRound(rounds, checks);
+}
+export function placeStitches(rounds: Round[], checks: RoundCheck[]) {
+  const placed = layout(rounds, checks);
+  // every stitch gets the yarn colour it was made in ("change to B" carries on until the next change)
+  const colors = roundColors(rounds, rounds.map((_, i) => checks[i - 1]?.actual ?? 0));
+  return { ...placed, stitches: placed.stitches.map((s) => ({ ...s, color: colors[s.round]?.[s.instr] ?? "A" })) };
 }

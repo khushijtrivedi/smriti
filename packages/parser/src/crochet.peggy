@@ -27,7 +27,7 @@ RoundLabel = ("Round"i / "Rnd"i / "R"i) _
 ItemList
   = head:Item tail:(_ "," _ i:Item { return i; })* { return [head, ...tail]; }
 
-Item = Repeat / Stitches
+Item = Repeat / ColorChange / Stitches
 
 Repeat
   = "[" _ items:ItemList _ "]" _ "x"i _ times:Integer loop:(_ l:LoopOnly { return l; })? {
@@ -50,6 +50,10 @@ Stitch
   / "dec"i { return 'dec'; }
   / "ch"i  { return 'ch'; }
   / ("skip"i / "sk"i) { return 'sk'; }
+
+// "change to B": the yarn colour from here on (A is the colour you start with, up to 6: A-F)
+ColorChange
+  = ("change to"i / "colour"i / "color"i) _ c:$[A-Fa-f] ![A-Za-z] { return { kind: 'color', color: c.toUpperCase() }; }
 
 // back / front loop only: "sc in blo", "blo sc", "in back loop only"
 LoopOnly
