@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { PlacedStitch } from './type';
 import '@react-three/fiber';
+import { PALETTE } from './palette';
 
 const MARK = new THREE.Color('#ad7680');
 const NOW = new THREE.Color('#874f59');
@@ -40,11 +41,11 @@ interface Props {
   height: number;
   sel: number;
   step: number;
-  color?:string;
+  color?: string;
 }
 
 export default function PatternModel({ stitches, height, sel, step, color = '#d6a1a5' }: Props) {
-    const base = useMemo(() => new THREE.Color(color), [color]);
+  const base = useMemo(() => new THREE.Color(color), [color]);
   const left = useRef<THREE.InstancedMesh>(null);
   const right = useRef<THREE.InstancedMesh>(null);
   const legL = useMemo(() => leg(-1), []);
@@ -60,12 +61,12 @@ export default function PatternModel({ stitches, height, sel, step, color = '#d6
       stitches.forEach((s, i) => {
         const shown = s.round < sel || (s.round === sel && s.instr <= step);
         mesh.setMatrixAt(i, shown ? s.matrix : HIDDEN);
-        mesh.setColorAt(i, s.round === sel ? (s.instr === step ? NOW : MARK) : base);
+        mesh.setColorAt(i, s.round === sel ? (s.instr === step ? NOW : MARK) : s.color && s.color !== 'A' ? PALETTE[s.color] : base);
       });
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
-  }, [stitches, sel, step,base]);
+  }, [stitches, sel, step, base]);
 
   return (
     <group position-y={-height / 2}>

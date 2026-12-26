@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkPattern, parse } from '../index';
+import { checkPattern, parse, type Item } from '../index';
 
 const counts = (text: string) => checkPattern(parse(text)[0].rounds);
 
@@ -103,5 +103,27 @@ describe('stitch before number', () => {
     });
     it('"sc 6 in mr" works like "6 sc in mr"', () => {
         expect(counts('R1: sc 6 in mr (6)')[0]).toMatchObject({ actual: 6, ok: true });
+    });
+});
+describe('new stitches', () => {
+    it('counts treble like any stitch, 4 ch as the first tr', () => {
+        expect(counts('R1: 4 ch, 15 tr in mr, sl st (16)')[0]).toMatchObject({ actual: 16, ok: true });
+    });
+    it('skip makes no stitch', () => {
+        expect(counts('R1: 1 ch, [sc, 3 ch, sk 1] x6, sl st (6)')[0]).toMatchObject({ actual: 6, ok: true });
+    });
+    it('reads back and front loop only without changing the count', () => {
+        const [a] = parse('R1: sc in each st in blo (24)')[0].rounds[0].items;
+        expect(a).toMatchObject({ stitch: 'sc', loop: 'back' });
+        expect(parse('R1: blo sc in each st')[0].rounds[0].items[0]).toMatchObject({ loop: 'back' });
+        expect(parse('R1: [sc, inc] x6 in front loops only (18)')[0].rounds[0].items[0]).toMatchObject({ loop: 'front' });
+    });
+    it('reads sc2tog, dc2tog and invdec as dec', () => {
+        expect(counts('R1: 6 sc in mr (6)\nR2: [sc, sc2tog] x2 (4)')[1]).toMatchObject({ actual: 4, ok: true });
+        expect(parse('R1: invdec x6')[0].rounds[0].items[0]).toMatchObject({ stitch: 'dec', count: 6 });
+        expect(parse('R1: [dc, dc2tog] x4')[0].rounds[0].items[0]).toMatchObject({ kind: 'repeat' });
+    });
+    it('still reads dc and dec correctly after the new words', () => {
+        expect(parse('R1: 3 dc, dec, sc')[0].rounds[0].items.map((i: Item) => i.kind === 'stitch' && i.stitch)).toEqual(['dc', 'dec', 'sc']);
     });
 });

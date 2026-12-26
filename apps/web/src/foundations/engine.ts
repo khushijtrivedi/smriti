@@ -1,6 +1,15 @@
-import type { HookPose, Lesson, LessonStep } from './type';
+import type { HookPose, Lesson, LessonStep, Move } from './type';
 
 const PULLS = ['pullUp', 'through', 'throughAll'];
+
+function insertText(kind: Move[0], ring: boolean | undefined, loops: number): string {
+  if (ring) return 'Insert the hook into the middle of the ring.';
+  if (kind === 'insertSame') return 'Insert the hook into the same stitch again.';
+  if (kind === 'insertNext') return 'Keep the loops on the hook and insert into the next stitch too.';
+  if (kind === 'insertBack') return 'Insert the hook under the back loop only, the one furthest from you.';
+  if (kind === 'insertFront') return 'Insert the hook under the front loop only, the one closest to you.';
+  return loops > 1 ? 'Insert the hook into the next stitch, keeping the yarn overs on.' : 'Insert the hook into the next stitch.';
+}
 
 export function buildSteps(lesson: Lesson): LessonStep[] {
   const into = lesson.row || !!lesson.ring; // worked into a stitch or the ring
@@ -13,6 +22,8 @@ export function buildSteps(lesson: Lesson): LessonStep[] {
     sliding: 0,
     ringSts: 0,
     built: 0,
+    built2: 0,
+    legsUp: 0,
     closed: false,
     pose: 'rest' as HookPose,
   };
@@ -20,6 +31,12 @@ export function buildSteps(lesson: Lesson): LessonStep[] {
   // The stitch grows a little with each pull-through
   const totalPulls = lesson.moves.filter((m) => m[0] === 'through' || m[0] === 'throughAll').length;
   let pullsDone = 0;
+  // an increase is two stitches: pulls before "insertSame" build the first, the rest build the second
+  const same = lesson.moves.findIndex((m) => m[0] === 'insertSame');
+  const pulls1 = lesson.moves.filter((m, k) => (m[0] === 'through' || m[0] === 'throughAll') && (same < 0 || k < same)).length;
+  const pulls2 = totalPulls - pulls1;
+  let second = false;
+  let pulls2Done = 0;
   const steps: LessonStep[] = [
     {
       ...s,
@@ -67,22 +84,23 @@ export function buildSteps(lesson: Lesson): LessonStep[] {
         break;
 
       case 'insert':
+      case 'insertSame':
+      case 'insertNext':
+      case 'insertBack':
+      case 'insertFront':
+        if (move[0] === 'insertSame') second = true;
         inserted = true;
         s.wrap = false;
         s.pose = 'inserted';
-        steps.push({
-          ...s,
-          text: lesson.ring
-            ? 'Insert the hook into the middle of the ring.'
-            : s.loops > 1
-              ? 'Insert the hook into the next stitch, keeping the yarn overs on.'
-              : 'Insert the hook into the next stitch.',
-          focus: 'target',
-          arrow: 'down',
-        });
+        steps.push({ ...s, text: insertText(move[0], lesson.ring, s.loops), focus: 'target', arrow: 'down' });
+        break;
+
+      case 'skip':
+        steps.push({ ...s, text: 'Skip the next stitch: leave it empty and move on to the one after.', focus: 'target' });
         break;
 
       case 'pullUp':
+        s.legsUp += 1;
         steps.push({
           ...s,
           pose: 'pullingOut',
@@ -129,9 +147,14 @@ export function buildSteps(lesson: Lesson): LessonStep[] {
         }
 
         if (!into) s.chains += 1;
-                if (lesson.row) {
-          pullsDone += 1;
-          s.built = Math.round((lesson.links * pullsDone) / totalPulls);
+        if (lesson.row) {
+          if (second) {
+            pulls2Done += 1;
+            s.built2 = Math.round((lesson.links * pulls2Done) / pulls2);
+          } else {
+            pullsDone += 1;
+            s.built = Math.round((lesson.links * pullsDone) / pulls1);
+          }
         }
         const finished = s.loops === 1;
         if (finished && lesson.row) {
@@ -156,7 +179,7 @@ export function buildSteps(lesson: Lesson): LessonStep[] {
         s.wrap = false;
         s.leg = false;
         s.done = true;
-                s.built = lesson.links;
+        s.built = lesson.links;
         s.pose = 'off';
         steps.push({ ...s, text: 'The loop slides off. Slip stitch done.', focus: 'loop' });
         break;

@@ -88,9 +88,9 @@ export default function LessonScene({ lesson, step }: { lesson: Lesson; step: Le
     if (focusRef.current) {
       const f =
         step.focus === 'finger' ? LAYOUT.finger
-        : step.focus === 'target' ? LAYOUT.stitch
-        : step.focus === 'throat' ? LAYOUT.throat.clone().applyMatrix4(hookM)
-        : front;
+          : step.focus === 'target' ? LAYOUT.stitch
+            : step.focus === 'throat' ? LAYOUT.throat.clone().applyMatrix4(hookM)
+              : front;
       focusRef.current.position.copy(f);
       focusRef.current.visible = !!step.focus;
     }
@@ -115,7 +115,7 @@ export default function LessonScene({ lesson, step }: { lesson: Lesson; step: Le
       {lesson.ring ? (
         <Ring closed={step.closed} stitches={step.ringSts} />
       ) : lesson.row ? (
-        <Row built={step.built} />
+        <Row built={step.built} built2={step.built2} legsUp={step.legsUp} variant={lesson.variant} />
       ) : (
         <Chains count={step.chains} />
       )}

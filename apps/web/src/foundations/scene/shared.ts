@@ -5,6 +5,7 @@ export const materials = {
   handle: new THREE.MeshStandardMaterial({ color: '#a9b8a0', roughness: 0.6 }),
   yarn: new THREE.MeshStandardMaterial({ color: '#d6a1a5', roughness: 0.9 }),
   row: new THREE.MeshStandardMaterial({ color: '#c8a9ab', roughness: 0.9 }),
+  skipped: new THREE.MeshStandardMaterial({ color: '#c8a9ab', roughness: 0.9, transparent: true, opacity: 0.35 }),
   focus: new THREE.MeshBasicMaterial({ color: '#c2410c', transparent: true, opacity: 0.15, depthWrite: false }),
 };
 
