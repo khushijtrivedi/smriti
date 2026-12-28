@@ -13,7 +13,7 @@ export function countItems(items: Item[], prev: number): number {
 
 // "R0: 25 ch" — a starting chain that the next rounds are worked around
 export function isFoundation(round: Round): boolean {
-  return round.number === 0 && round.items.every((it) => it.kind === 'stitch' && it.stitch === 'ch');
+  return round.number === 0 && round.items.every((it) => it.kind === 'color' || (it.kind === 'stitch' && it.stitch === 'ch'));
 }
 
 // "3 ch, ..." at the start of a round stands in for the first stitch (2 ch = hdc, 3 ch = dc)

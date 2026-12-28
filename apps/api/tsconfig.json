@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "prisma.config.ts"]
+  "include": ["src", "evals", "prisma.config.ts"]
 }

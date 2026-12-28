@@ -8,7 +8,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:generate": "prisma generate --no-hints",
-    "db:migrate:create": "prisma migrate dev --create-only"
+    "db:migrate:create": "prisma migrate dev --create-only",
+    "eval:seed": "tsx evals/seed-dataset.ts",
+    "eval:run": "tsx evals/run-experiment.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
@@ -26,6 +28,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@langfuse/client": "^6.2.0",
+    "@langfuse/otel": "^6.2.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
     "@types/node": "^24.19.2",
     "@types/nodemailer": "^8.0.2",
     "prisma": "^7.10.1",
