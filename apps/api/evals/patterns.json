@@ -1,0 +1,175 @@
+[
+    {
+        "id": "01-flat-circle-coaster-colour-every-round",
+        "category": "flat circle + colour",
+        "input": "Rainbow coaster 🌈 (US terms) - each round is a new colour!\nR1 (pink): ch 2 (doesn't count), 8 hdc in magic ring, join (8)\nR2 (cream): 2 hdc in each st, join (16)\nR3 (sage): *hdc, 2 hdc in next* around, join (24)\nR4 (mustard): *hdc in next 2, 2 hdc in next* around, join (32)\nR5 (denim): *hdc in next 3, 2 hdc in next* around, join (40)\nR6 (charcoal): sc in each st around, join and fasten off (40)",
+        "expected": "R1: 8 hdc in mr, sl st (8)\nR2: change to B, inc in each st, sl st (16)\nR3: change to C, [hdc, inc] x8, sl st (24)\nR4: change to D, [2 hdc, inc] x8, sl st (32)\nR5: change to E, [3 hdc, inc] x8, sl st (40)\nR6: change to F, sc in each st, sl st (40)",
+        "expectedNotes": [
+            "pink",
+            "cream"
+        ]
+    },
+    {
+        "id": "02-lace-doily-tr-skip-chain-spaces",
+        "category": "lace circle: tr, skip, chain spaces",
+        "input": "Lace doily (US terms)\nRnd 1: Ch 4 (counts as tr), 15 tr in ring, sl st to top of beg ch-4. (16 sts)\nRnd 2: Ch 1, sc in same st, *ch 3, sk 1 st, sc in next st; rep from * 6 times, ch 3, sk last st, sl st to first sc. (8 ch-3 sps)\nRnd 3: Sl st into first ch-3 sp, ch 3 (counts as dc), 3 dc in same sp, ch 2, *4 dc in next ch-3 sp, ch 2; rep from * around, join. (32 dc)\nRnd 4: Sl st to next ch-2 sp, ch 1, *sc in ch-2 sp, ch 5, sk 4 dc; rep from * around, join to first sc. (8 ch-5 loops)",
+        "expected": "R1: 4 ch, 15 tr in mr, sl st (16)\nR2: 1 ch, [sc, 3 ch, sk 1] x8, sl st (8)\nR3: sl st, 3 ch, 3 dc in ch-sp, 2 ch, [4 dc in ch-sp, 2 ch] x7, sl st (32)\nR4: sl st, 1 ch, [sc in ch-sp, 5 ch, sk 4] x8, sl st (8)",
+        "expectedNotes": []
+    },
+    {
+        "id": "03-thai-granny-square-4-rounds-colours",
+        "category": "thai + big granny square + colour",
+        "input": "กรานนี่สแควร์ 4 รอบ (เปลี่ยนสีทุกรอบ)\nรอบ1 (สีชมพู): วงแหวน, โซ่ 3 (นับเป็น 1F), 2F, โซ่ 2, (3F, โซ่ 2) x3, ควักเลื่อนปิดรอบ (12F)\nรอบ2 (สีขาว): ควักเลื่อนเข้ามุม, โซ่ 3, (2F, โซ่ 2, 3F) ในมุมเดียวกัน, (โซ่ 1, 3F โซ่ 2 3F ในมุมถัดไป) x3, โซ่ 1, ควักเลื่อน (24F)\nรอบ3 (สีเขียว): มุม = 3F โซ่ 2 3F, ด้านข้าง = โซ่ 1, 3F ในช่องโซ่ 1, โซ่ 1 ทำรอบวง (36F)\nรอบ4 (สีชมพู): เหมือนรอบ 3 แต่ด้านละ 2 กลุ่ม (48F)\nF = ควักยาว",
+        "expected": "R1: 3 ch, 2 dc in mr, 2 ch, [3 dc in mr, 2 ch] x3, sl st (12)\nR2: change to B, sl st, 3 ch, 2 dc in ch-sp, 2 ch, 3 dc in same sp, [1 ch, 3 dc in ch-sp, 2 ch, 3 dc in same sp] x3, 1 ch, sl st (24)\nR3: change to C, sl st, 3 ch, 2 dc in ch-sp, 2 ch, 3 dc in same sp, 1 ch, 3 dc in ch-sp, 1 ch, [3 dc in ch-sp, 2 ch, 3 dc in same sp, 1 ch, 3 dc in ch-sp, 1 ch] x3, sl st (36)\nR4: change to A, sl st, 3 ch, 2 dc in ch-sp, 2 ch, 3 dc in same sp, [1 ch, 3 dc in ch-sp] x2, 1 ch, [3 dc in ch-sp, 2 ch, 3 dc in same sp, [1 ch, 3 dc in ch-sp] x2, 1 ch] x3, sl st (48)",
+        "expectedNotes": [
+            "pink"
+        ]
+    },
+    {
+        "id": "04-sunburst-granny-circle-to-square",
+        "category": "circle squared off with tr corners",
+        "input": "Sunburst granny square (US)\nRnd 1: Ch 3 (counts as dc), 15 dc in magic ring, join (16)\nRnd 2: Ch 3, dc in same st, ch 1, *2 dc in next st, ch 1* around, join (32 dc, 16 ch-1 sps)\nRnd 3 (square it off): sl st into ch-1 sp. Ch 4 (counts as tr), (2 tr, ch 2, 3 tr) in same sp for the corner. *(3 hdc in next ch-1 sp) 3 times, (3 tr, ch 2, 3 tr) in next sp* 3 times, (3 hdc in next sp) 3 times, join. (60)",
+        "expected": "R1: 3 ch, 15 dc in mr, sl st (16)\nR2: 3 ch, dc in same sp, 1 ch, [inc, 1 ch] x15, sl st (32)\nR3: sl st, 4 ch, 2 tr in ch-sp, 2 ch, 3 tr in same sp, [3 hdc in ch-sp] x3, [3 tr in ch-sp, 2 ch, 3 tr in same sp, [3 hdc in ch-sp] x3] x3, sl st (60)",
+        "expectedNotes": []
+    },
+    {
+        "id": "05-uk-hexagon",
+        "category": "uk + hexagon",
+        "input": "Hexagon motif (UK terms!)\nRnd 1: 6 dc into a magic ring (6)\nRnd 2: ch 3 (counts as tr), tr in same st, ch 2, *2 tr in next st, ch 2* 5 times, ss to join (12 tr, 6 ch-2 sps)\nRnd 3: ss to ch-2 sp, ch 3, (tr, ch 2, 2 tr) in same sp, *tr in next 2 sts, (2 tr, ch 2, 2 tr) in next ch-2 sp* 5 times, tr in next 2, ss to join (36)",
+        "expected": "R1: 6 sc in mr (6)\nR2: 3 ch, dc in same sp, 2 ch, [inc, 2 ch] x5, sl st (12)\nR3: sl st, 3 ch, dc in ch-sp, 2 ch, 2 dc in same sp, [2 dc, 2 dc in ch-sp, 2 ch, 2 dc in same sp] x5, 2 dc, sl st (36)",
+        "expectedNotes": []
+    },
+    {
+        "id": "06-marigold-layered-petals-front-back-loops",
+        "category": "flower, petals attached as you go (front/back loops) + colour",
+        "input": "Marigold 🧡 (US) - petals are made as you go, no sewing!\nRnd 1: 6 sc in MR (6)\nRnd 2: 2 sc in each st (12)\nRnd 3: working in front loops only, *(sl st, ch 2, dc, ch 2, sl st) all in the same st* in every st around - 12 petals\nRnd 4: now work in the back loops of rnd 2: (sc, inc) x6 (18)\nChange to yellow.\nRnd 5: FLO only: *(sl st, ch 3, 2 tr, ch 3, sl st) in the same st* around - 18 petals\nRnd 6: in the back loops of rnd 4: (2 sc, inc) x6 (24)\nRnd 7: FLO: *(sl st, ch 3, 3 tr, ch 3, sl st) in the same st* around - 24 petals",
+        "expected": "R1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sl st, 2 ch, dc in same sp, 2 ch, sl st] x12 in flo (12)\nR4: [sc, inc] x6 in blo (18)\nR5: change to B, [sl st, 3 ch, 2 tr in same sp, 3 ch, sl st] x18 in flo (36)\nR6: [2 sc, inc] x6 in blo (24)\nR7: [sl st, 3 ch, 3 tr in same sp, 3 ch, sl st] x24 in flo (72)",
+        "expectedNotes": [
+            "yellow"
+        ]
+    },
+    {
+        "id": "07-sunflower-shell-petals-skip-colour",
+        "category": "flower, shell petals attached + skip + colour",
+        "input": "Sunflower 🌻 (US)\nBrown centre:\nRnd 1: ch 3 (counts as dc), 11 dc in MR, join (12)\nRnd 2: ch 3, dc in same st, 2 dc in each st around, join (24)\nChange to yellow.\nRnd 3 (petals): ch 1, *sc in next st, skip 1, 7 tr in next st, skip 1* 6 times, join to first sc (6 petals)",
+        "expected": "R1: 3 ch, 11 dc in mr, sl st (12)\nR2: 3 ch, dc in same sp, [inc] x11, sl st (24)\nR3: change to B, 1 ch, [sc, sk 1, 7 tr in same sp, sk 1] x6, sl st (48)",
+        "expectedNotes": [
+            "yellow"
+        ]
+    },
+    {
+        "id": "08-daisy-assembled-separate-petals",
+        "category": "flower, petals made separately + leaves + colours",
+        "input": "Daisy 🌼 (US terms)\nCENTRE (yellow) - make 2, one for the front and one for the back\nRnd 1: 6 sc in magic ring (6)\nRnd 2: 2 sc in each st (12)\nRnd 3: (sc, 2 sc in next) 6 times (18)\n\nPETALS (white) - make 8\nCh 9. Starting in 2nd ch from hook: sl st, sc, hdc in next 2 ch, dc in next 2 ch, hdc, sc in last ch. Fasten off.\n\nLEAVES (green) - make 2\nCh 7. In 2nd ch from hook: sl st, sc, hdc, dc, hdc, sc. Fasten off.\n\nASSEMBLY: lay the petals evenly around one centre, put the second centre on top and sc both centres together through all layers. Sew the leaves underneath.",
+        "expected": "Centre (make 2):\nR1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\n\nPetal (make 8):\nR0: change to B, 9 ch (9)\nR1: sl st, sc, 2 hdc, 2 dc, hdc, sc (7)\n\nLeaf (make 2):\nR0: change to C, 7 ch (7)\nR1: sl st, sc, hdc, dc, hdc, sc (5)",
+        "expectedNotes": [
+            "white",
+            "green"
+        ]
+    },
+    {
+        "id": "09-bunny-assembled-animal",
+        "category": "assembled amigurumi animal + colour + back loop",
+        "input": "Bunny 🐰 (grey + blue shirt, US terms)\nHEAD\nR1: 6 sc in MR (6) / R2: inc x6 (12) / R3: (sc, inc) x6 (18) / R4: (2 sc, inc) x6 (24) / R5: (3 sc, inc) x6 (30)\nR6-R10: sc around (30)\nsafety eyes between R7 and R8, 6 sts apart\nR11: (3 sc, dec) x6 (24) / R12: (2 sc, dec) x6 (18) / stuff / R13: (sc, dec) x6 (12) / R14: dec x6 (6)\n\nBODY\nSame as head R1-R4 (24). R5: in BLO, sc around (flat bottom). R6-R8: sc around.\nChange to blue for the shirt. R9-R11: sc around. R12: (2 sc, dec) x6 (18). R13: sc around. R14: (sc, dec) x6 (12). Stuff, leave open.\n\nEARS (make 2, don't stuff)\n4 sc in MR, (sc, inc) x2 (6), (sc, inc) x3 (9), 4 rounds of sc, (sc, dec) x3 (6). Flatten.\n\nARMS (make 2): 5 sc in MR, then 5 rounds of sc (5)\n\nTAIL (white): 6 sc in MR, inc around (12), sc around, dec around (6)\n\nSew head on body, ears on top of the head, arms at the sides at R9, tail at the back.",
+        "expected": "Head:\nR1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: [3 sc, inc] x6 (30)\nR6: sc in each st (30)\nR7: sc in each st (30)\nR8: sc in each st (30)\nR9: sc in each st (30)\nR10: sc in each st (30)\nR11: [3 sc, dec] x6 (24)\nR12: [2 sc, dec] x6 (18)\nR13: [sc, dec] x6 (12)\nR14: [dec] x6 (6)\n\nBody:\nR1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: sc in each st in blo (24)\nR6: sc in each st (24)\nR7: sc in each st (24)\nR8: sc in each st (24)\nR9: change to B, sc in each st (24)\nR10: sc in each st (24)\nR11: sc in each st (24)\nR12: [2 sc, dec] x6 (18)\nR13: sc in each st (18)\nR14: [sc, dec] x6 (12)\n\nEar (make 2):\nR1: 4 sc in mr (4)\nR2: [sc, inc] x2 (6)\nR3: [sc, inc] x3 (9)\nR4: sc in each st (9)\nR5: sc in each st (9)\nR6: sc in each st (9)\nR7: sc in each st (9)\nR8: [sc, dec] x3 (6)\n\nArm (make 2):\nR1: 5 sc in mr (5)\nR2: sc in each st (5)\nR3: sc in each st (5)\nR4: sc in each st (5)\nR5: sc in each st (5)\nR6: sc in each st (5)\n\nTail:\nR1: change to C, 6 sc in mr (6)\nR2: inc in each st (12)\nR3: sc in each st (12)\nR4: [dec] x6 (6)",
+        "expectedNotes": [
+            "blue",
+            "white"
+        ]
+    },
+    {
+        "id": "10-bag-front-back-strap-assembly",
+        "category": "bag: flat rows, separate pieces, stripe, assembly",
+        "input": "Mini crossbody bag 👜 (US terms)\n\nFRONT (rows)\nCh 21.\nRow 1: sc in 2nd ch from hook and across, turn (20)\nRows 2-8: ch 1, sc across, turn (20)\nChange to cream.\nRows 9-10: ch 1, sc across, turn (20)\nChange back to the main colour.\nRows 11-12: ch 1, sc across (20). Fasten off.\n\nBACK + FLAP\nCh 21, work row 1 like the front, then ch 1 and sc across for 17 more rows (18 rows in total). No colour changes on the back.\n\nSTRAP\nCh 101. Row 1: sc in 2nd ch from hook and in each ch across (100). Fasten off.\n\nASSEMBLY\nPlace the front on the back with the bottom edges together. sc through both layers down one side, across the bottom and up the other side. Fold the flap over. Knot the strap ends inside the side seams.",
+        "expected": "Front:\nR0: 21 ch (21)\nR1: 20 sc (20)\nR2: 1 ch, sc in each st (20)\nR3: 1 ch, sc in each st (20)\nR4: 1 ch, sc in each st (20)\nR5: 1 ch, sc in each st (20)\nR6: 1 ch, sc in each st (20)\nR7: 1 ch, sc in each st (20)\nR8: 1 ch, sc in each st (20)\nR9: change to B, 1 ch, sc in each st (20)\nR10: 1 ch, sc in each st (20)\nR11: change to A, 1 ch, sc in each st (20)\nR12: 1 ch, sc in each st (20)\n\nBack:\nR0: 21 ch (21)\nR1: 20 sc (20)\nR2: 1 ch, sc in each st (20)\nR3: 1 ch, sc in each st (20)\nR4: 1 ch, sc in each st (20)\nR5: 1 ch, sc in each st (20)\nR6: 1 ch, sc in each st (20)\nR7: 1 ch, sc in each st (20)\nR8: 1 ch, sc in each st (20)\nR9: 1 ch, sc in each st (20)\nR10: 1 ch, sc in each st (20)\nR11: 1 ch, sc in each st (20)\nR12: 1 ch, sc in each st (20)\nR13: 1 ch, sc in each st (20)\nR14: 1 ch, sc in each st (20)\nR15: 1 ch, sc in each st (20)\nR16: 1 ch, sc in each st (20)\nR17: 1 ch, sc in each st (20)\nR18: 1 ch, sc in each st (20)\n\nStrap:\nR0: 101 ch (101)\nR1: 100 sc (100)",
+        "expectedNotes": [
+            "join"
+        ]
+    },
+    {
+        "id": "11-bee-stripes-and-mid-round-colour",
+        "category": "amigurumi + stripes + colour change mid-round",
+        "input": "Bumble bee 🐝\nBody - yellow to start\nR1: 6 sc in MR (6)\nR2: inc around (12)\nR3: (sc, inc) x6 (18)\nR4: (2 sc, inc) x6 (24)\nR5-R6: black, sc around (24)\nR7-R8: yellow, sc around\nR9-R10: black, sc around\nR11: 12 sc in yellow, then switch to black for the last 12 sc (24) - this makes the face side\nR12: yellow again, (2 sc, dec) x6 (18)\nR13: (sc, dec) x6 (12), stuff\nR14: dec x6 (6)\nWings (white, make 2): 6 sc in MR, 2 sc in each st (12). Fold in half and sew on.",
+        "expected": "Body:\nR1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: change to B, sc in each st (24)\nR6: sc in each st (24)\nR7: change to A, sc in each st (24)\nR8: sc in each st (24)\nR9: change to B, sc in each st (24)\nR10: sc in each st (24)\nR11: change to A, 12 sc, change to B, 12 sc (24)\nR12: change to A, [2 sc, dec] x6 (18)\nR13: [sc, dec] x6 (12)\nR14: [dec] x6 (6)\n\nWing (make 2):\nR1: change to C, 6 sc in mr (6)\nR2: inc in each st (12)",
+        "expectedNotes": [
+            "yellow",
+            "black"
+        ]
+    },
+    {
+        "id": "12-carrot-cone-rule-based-increases",
+        "category": "amigurumi cone + rule instead of exact stitches + leaves on chains",
+        "input": "Carrot 🥕 (orange)\nR1: 4 sc in MR (4)\nR2: sc around (4)\nR3-R9: increase 2 sts evenly on every odd round, sc around on every even round - you'll have 12 at the end of R9\nR10-R12: sc around (12)\nStuff firmly.\nR13: in back loops only, (sc, dec) x4 (8)\nR14: dec x4 (4)\nLeaves (green, make 3): ch 10, sl st in 2nd ch from hook, sc in next 3 ch, hdc in next 3 ch, dc in last 2 ch. Sew into the top.",
+        "expected": "Carrot:\nR1: 4 sc in mr (4)\nR2: sc in each st (4)\nR3: [sc, inc] x2 (6)\nR4: sc in each st (6)\nR5: [2 sc, inc] x2 (8)\nR6: sc in each st (8)\nR7: [3 sc, inc] x2 (10)\nR8: sc in each st (10)\nR9: [4 sc, inc] x2 (12)\nR10: sc in each st (12)\nR11: sc in each st (12)\nR12: sc in each st (12)\nR13: [sc, dec] x4 in blo (8)\nR14: [dec] x4 (4)\n\nLeaf (make 3):\nR0: change to B, 10 ch (10)\nR1: sl st, 3 sc, 3 hdc, 2 dc (8)",
+        "expectedNotes": [
+            "green"
+        ]
+    },
+    {
+        "id": "13-uk-beanie-cylinder-blo-brim",
+        "category": "uk + hat (circle then straight sides) + colour brim",
+        "input": "Beanie, top down (UK terms)\nRnd 1: ch 3 (counts as tr), 11 tr in MR, ss to join (12)\nRnd 2: ch 3, tr in same st, 2 tr in each st around, ss (24)\nRnd 3: ch 3, 2 tr in next, *1 tr, 2 tr in next* around, ss (36)\nRnds 4-9: ch 2 (does NOT count as a st), 1 htr in each st around, ss to first htr (36)\nChange to contrast colour for the brim.\nRnds 10-11: ch 1, 1 dc in the BLO of each st around, ss (36)",
+        "expected": "R1: 3 ch, 11 dc in mr, sl st (12)\nR2: 3 ch, dc in same sp, [inc] x11, sl st (24)\nR3: 3 ch, inc, [dc, inc] x11, sl st (36)\nR4: hdc in each st, sl st (36)\nR5: hdc in each st, sl st (36)\nR6: hdc in each st, sl st (36)\nR7: hdc in each st, sl st (36)\nR8: hdc in each st, sl st (36)\nR9: hdc in each st, sl st (36)\nR10: change to B, 1 ch, sc in each st in blo, sl st (36)\nR11: 1 ch, sc in each st in blo, sl st (36)",
+        "expectedNotes": []
+    },
+    {
+        "id": "14-uk-dishcloth-rows-stripes",
+        "category": "uk + flat rectangle in rows + stripes",
+        "input": "Striped dishcloth (UK terms)\nCh 26.\nRow 1: 1 dc in 2nd ch from hook and in each ch across, turn (25)\nRows 2-6: ch 1 (doesn't count), 1 dc in each st across, turn (25)\nChange to colour B: Rows 7-8 as row 2.\nChange back to colour A: Rows 9-12 as row 2.\nFasten off and weave in ends.",
+        "expected": "R0: 26 ch (26)\nR1: 25 sc (25)\nR2: 1 ch, sc in each st (25)\nR3: 1 ch, sc in each st (25)\nR4: 1 ch, sc in each st (25)\nR5: 1 ch, sc in each st (25)\nR6: 1 ch, sc in each st (25)\nR7: change to B, 1 ch, sc in each st (25)\nR8: 1 ch, sc in each st (25)\nR9: change to A, 1 ch, sc in each st (25)\nR10: 1 ch, sc in each st (25)\nR11: 1 ch, sc in each st (25)\nR12: 1 ch, sc in each st (25)",
+        "expectedNotes": []
+    },
+    {
+        "id": "15-thai-mushroom-two-parts",
+        "category": "thai + amigurumi + back loop + colour",
+        "input": "เห็ด 🍄\nหมวก (สีแดง):\nR1: วงแหวน 6X (6)\nR2: 6V (12)\nR3: (X,V)x6 (18)\nR4: (2X,V)x6 (24)\nR5: (3X,V)x6 (30)\nR6-7: 30X\nR8: ห่วงหลัง (BLO) (3X,A)x6 (24)\nR9: (2X,A)x6 (18) ไม่ต้องปิด\nก้าน (สีขาว):\nR1: วงแหวน 6X (6)\nR2: 6V (12)\nR3-6: 12X\nR7: (X,A)x4 (8)\nX=ควักสั้น V=เพิ่ม A=ลด",
+        "expected": "Cap:\nR1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: [3 sc, inc] x6 (30)\nR6: sc in each st (30)\nR7: sc in each st (30)\nR8: [3 sc, dec] x6 in blo (24)\nR9: [2 sc, dec] x6 (18)\n\nStem:\nR1: change to B, 6 sc in mr (6)\nR2: inc in each st (12)\nR3: sc in each st (12)\nR4: sc in each st (12)\nR5: sc in each st (12)\nR6: sc in each st (12)\nR7: [sc, dec] x4 (8)",
+        "expectedNotes": [
+            "red",
+            "white"
+        ]
+    },
+    {
+        "id": "16-mini-granny-2-rounds-chatty",
+        "category": "small granny square + colour + chatty",
+        "input": "tiny granny for a keychain!! round 1 in pink: magic ring, ch 3, 2 dc, ch 2, then 3 dc ch 2 three more times, sl st to close (12). round 2 switch to cream: sl st into a corner, ch 3, 2 dc ch 2 3 dc in that corner, then ch 1 and the same corner cluster in each of the other corners, ch 1 and join. done!! (24)",
+        "expected": "R1: 3 ch, 2 dc in mr, 2 ch, [3 dc in mr, 2 ch] x3, sl st (12)\nR2: change to B, sl st, 3 ch, 2 dc in ch-sp, 2 ch, 3 dc in same sp, [1 ch, 3 dc in ch-sp, 2 ch, 3 dc in same sp] x3, 1 ch, sl st (24)",
+        "expectedNotes": [
+            "pink",
+            "cream"
+        ]
+    },
+    {
+        "id": "17-pentagon-one-paragraph",
+        "category": "5 corners + one paragraph, no round labels",
+        "input": "Pentagon motif: start with a magic ring, ch 3 (counts as dc), 2 dc in the ring, ch 2, then (3 dc, ch 2) four more times into the ring and join (15). Next round slip stitch over to the first corner, ch 3, then (2 dc, ch 2, 3 dc) in that corner, and work (3 dc, ch 2, 3 dc) in every other corner, joining at the end (30).",
+        "expected": "R1: 3 ch, 2 dc in mr, 2 ch, [3 dc in mr, 2 ch] x4, sl st (15)\nR2: sl st, 3 ch, 2 dc in ch-sp, 2 ch, 3 dc in same sp, [3 dc in ch-sp, 2 ch, 3 dc in same sp] x4, sl st (30)",
+        "expectedNotes": []
+    },
+    {
+        "id": "18-puff-and-post-stitches-unsupported",
+        "category": "stitches Smriti can't do: must be noted, not invented",
+        "input": "Puff flower coaster (US)\nRnd 1: ch 2, 8 hdc in mr, join (8)\nRnd 2: ch 1, *puff st in next st, ch 1* around, join (8 puffs)\nRnd 3: sl st into ch-1 sp, ch 3 (counts as dc), 2 dc in same sp, 3 dc in each ch-1 sp around, join (24)\nRnd 4: ch 2, *FPdc around next st, BPdc around next st* around, join (24)",
+        "expected": "R1: 8 hdc in mr, sl st (8)\nR3: sl st, 3 ch, 2 dc in ch-sp, [3 dc in ch-sp] x7, sl st (24)",
+        "expectedNotes": [
+            "puff",
+            "post"
+        ]
+    },
+    {
+        "id": "19-octopus-legs-on-chains-assembly",
+        "category": "amigurumi with curly legs made on chains",
+        "input": "Octopus 🐙 (US)\nHead:\nR1: 6 sc in mr (6)\nR2: inc x 6 (12)\nR3: (sc, inc) x 6 (18)\nR4: (2 sc, inc) x 6 (24)\nR5-R8: sc around (24)\nR9: (2 sc, dec) x 6 (18)\nR10: (sc, dec) x 6 (12), stuff\nR11: dec x6 (6)\nLegs (make 8): ch 15, 2 sc in 2nd ch from hook and in every ch across (28). They curl on their own. Sew evenly around the bottom.",
+        "expected": "Head:\nR1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: sc in each st (24)\nR6: sc in each st (24)\nR7: sc in each st (24)\nR8: sc in each st (24)\nR9: [2 sc, dec] x6 (18)\nR10: [sc, dec] x6 (12)\nR11: [dec] x6 (6)\n\nLeg (make 8):\nR0: 15 ch (15)\nR1: [inc] x14 (28)",
+        "expectedNotes": []
+    },
+    {
+        "id": "20-basket-flat-base-walls-colour-band",
+        "category": "flat base turning into walls + colour band",
+        "input": "Storage basket (US, chunky yarn)\nBase:\nRnd 1: 6 sc in mr (6)\nRnd 2: inc around (12)\nRnd 3: (sc, inc) around (18)\nRnd 4: (2 sc, inc) around (24)\nRnd 5: (3 sc, inc) around (30)\nRnd 6: (4 sc, inc) around (36)\nSides:\nRnd 7: in back loops only, sc around (36) - the edge turns up here\nRnds 8-12: sc around (36)\nChange to mustard. Rnds 13-14: sc around.\nChange back to the main colour. Rnd 15: sc around, fasten off.",
+        "expected": "R1: 6 sc in mr (6)\nR2: inc in each st (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: [3 sc, inc] x6 (30)\nR6: [4 sc, inc] x6 (36)\nR7: sc in each st in blo (36)\nR8: sc in each st (36)\nR9: sc in each st (36)\nR10: sc in each st (36)\nR11: sc in each st (36)\nR12: sc in each st (36)\nR13: change to B, sc in each st (36)\nR14: sc in each st (36)\nR15: change to A, sc in each st (36)",
+        "expectedNotes": [
+            "mustard"
+        ]
+    }
+]
