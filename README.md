@@ -9,6 +9,7 @@ Learn crochet stitch by stitch. Smriti reads a written crochet pattern and build
 - **Stitch by stitch.** Play a round to watch each stitch get made, or jump to any stitch.
 - **Count checking.** Every round's stitch count is worked out and compared with the count written in the pattern, so mistakes show up.
 - **Save and share.** Sign in to save your patterns and share any of them with a public link.
+- **Foundations.** Animated 3D lessons for the basics, including increase, decrease, skip, and back or front loop only.
 
 ## How the shape is made
 
@@ -22,13 +23,17 @@ Change the pattern and the shape changes with it.
 
 ## Supported so far
 
-Crochet in the round, US terms:
+Crochet in the round and flat pieces, US terms (UK terms and chart symbols are converted by AI import):
 
-- Stitches: `ch`, `sl st`, `sc`, `hdc`, `dc`, `inc`, `dec`
+- Stitches: `ch`, `sl st`, `sc`, `hdc`, `dc`, `tr`, `inc`, `dec`, `sk` (skip)
+- Two-together decreases: `sc2tog`, `hdc2tog`, `dc2tog`, `invdec` (read as `dec`)
+- Back or front loop only: `in blo`, `in flo`
 - Where to work: `in magic ring`, `in each st`, `in same sp`, `in ch-sp`, corner spaces
 - Repeats like `[2 sc, inc] x6`
 - Stitch counts like `(24)`
-- Round labels `R1`, `Rnd 1`, `Round 1`
+- Round labels `R1`, `Rnd 1`, `Round 1`, and `R0` for a starting chain
+- Colour changes: `change to B` (up to 6 colours, A to F)
+- Flat motifs: granny squares and other shapes with corners (3 to 8 sides), and rows worked into a chain
 - Multi-part patterns with headings like `Ear (make 2):`
 
 ## Tech stack
@@ -38,13 +43,16 @@ Crochet in the round, US terms:
 - **Database:** Postgres (Neon) with Prisma
 - **Auth:** Better Auth — Google, email + password, email codes (OTP), password reset
 - **Parser:** Peggy grammar, shared between web and API
+- **AI:** Mastra (workflow and retries), Gemini, Langfuse (tracing and evals)
+- **Testing and CI:** Vitest, GitHub Actions
 
 ## Project structure
 
 ```
 smriti/
   apps/web          React app, 3D model with React Three Fiber
-  apps/api          Hono API: auth, saving and sharing patterns
+  apps/api          Hono API: auth, saving and sharing patterns, AI import
+  apps/api/evals    Eval dataset (20 hand-checked patterns) and experiment script
   packages/parser   Pattern grammar (Peggy), stitch counting, round expansion
 ```
 
@@ -58,34 +66,45 @@ Requires Node and pnpm.
    ```
    pnpm install
    ```
-2. Copy `.env.example` to `.env` in `apps/api` and `apps/web`, and fill in the values (database URL, Google OAuth keys, Gmail address and app password for sending codes).
+2. Copy `.env.example` to `.env` in `apps/api` and `apps/web`, and fill in the values (database URL, Google OAuth keys, Gmail address and app password for sending codes, Gemini API key, and Langfuse keys for AI import).
 3. Run:
    ```
    pnpm dev     # start web + API
    pnpm test    # run parser tests
    pnpm build   # production build
    ```
+4. Evals (optional):
+   ```
+   pnpm --filter @smriti/api eval:seed            # upload the eval patterns to Langfuse
+   pnpm --filter @smriti/api eval:run <run-name>  # run the AI on all of them and score it
+   ```
 
-## AI roadmap
+## AI features
 
-Smriti's parser and stitch-count checker already know exactly what a valid pattern looks like. The AI features use them as the source of truth: the model writes, and the parser checks.
+Smriti's parser and stitch-count checker already know exactly what a valid pattern looks like, so the AI uses them as the source of truth: the model writes, the parser checks.
 
-1. **Pattern import (text).** Paste a messy pattern from a blog or PDF, and an LLM converts it to Smriti's format.
-   - The parser and count checker validate the output. Any errors go back to the model for up to 3 retries.
-   - Anything Smriti can't represent yet is listed as "skipped" instead of being made up.
-   - You review the result before saving.
-2. **Evals.** A fixed set of real messy patterns, each with a hand-written correct version, measures:
-   - % valid on the first try vs after retries
-   - % matching the correct version round by round
-   - cost and time per import
-3. **Fix my pattern.** When a round's count is off, suggest the likely mistake (for example, "R3 is 2 short, probably a missing inc"). Measured by breaking correct patterns on purpose and checking how often the real mistake is found.
-4. **Pattern import (photo/PDF).** The same pipeline, starting from an image or file.
+**Pattern import (done).** Paste a messy pattern from a blog, in UK terms or in Thai chart symbols, and it gets converted to Smriti's format.
 
-Built with Mastra (workflow and retries), Gemini, and Langfuse (tracing and eval results). Imports are for signed-in users only, with a daily limit per user.
+- The model returns pieces and rounds as structured output, and code writes the final text, so headings and line breaks are always valid.
+- The parser and count checker validate the result. Any errors go back to the model for up to 3 retries.
+- Rounds Smriti can't show yet (puff, post stitches) are left out and listed in notes instead of being made up.
+- You review the result before saving. Signed-in users only, with a daily limit.
+
+**Evals (done).** 20 real, varied patterns (amigurumi, granny squares, flowers, a bag, UK and Thai patterns), each with a hand-checked correct answer, run as Langfuse experiments. Scored on: valid first try, valid after retries, stitch counts matching round by round, and notes.
+
+| Run | Valid | Counts correct |
+|---|---|---|
+| Baseline (plain text output) | 15% | 20% |
+| Structured output | 60% | 55% |
+
+**Next**
+
+- Fix my pattern: when a round's count is off, suggest the likely mistake ("R3 is 2 short, probably a missing inc").
+- Pattern import from a photo or PDF.
+- Track cost and time per import.
 
 ## Roadmap
 
-- **Foundations:** animated 3D lessons for each stitch, with hook and yarn
 - **Pattern library:** a set of ready-to-try patterns
 - **Knitting:** flat knitting patterns as grid charts
 - **Hand guidance:** webcam-based feedback on how you hold the hook
