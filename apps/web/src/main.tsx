@@ -14,6 +14,7 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ForgotPassword from "./pages/ForgotPassword";
 import Account from './pages/Account';
+import { Analytics } from '@vercel/analytics/react';
 
 // Apply the saved theme (or the system one) before the first paint
 let saved: string | null = null;
@@ -50,5 +51,6 @@ const router = createBrowserRouter([
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <RouterProvider router={router} />
+    <Analytics />
   </StrictMode>,
 );
