@@ -95,11 +95,20 @@ model Pattern {
 model AiImport {
   id        String   @id @default(cuid())
   userId    String
-  valid     Boolean
-  attempts  Int
+  kind      AiUseKind @default(import)
+  valid     Boolean?
+  attempts  Int?
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
   @@map("ai_import")
+}
+
+enum AiUseKind {
+  import     
+  chat       
+  fix       
+  design     
+  materials  
 }

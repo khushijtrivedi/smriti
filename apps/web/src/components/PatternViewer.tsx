@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import { expandItems, type Round, type RoundCheck } from '@smriti/parser';
@@ -21,9 +21,11 @@ interface Props {
   rounds: Round[];
   checks: RoundCheck[];
   lines: string[];
+  bar?: ReactNode;
+  changed?: Record<number, string>;
 }
 
-export default function PatternViewer({ rounds, checks, lines }: Props) {
+export default function PatternViewer({ rounds, checks, lines, bar, changed }: Props) {
   const model = useMemo(
     () => ({
       instructions: rounds.map((r, i) => expandItems(r.items, checks[i - 1]?.actual ?? 0)),
@@ -82,21 +84,30 @@ export default function PatternViewer({ rounds, checks, lines }: Props) {
         R{rounds[sel]?.number} · stitch {step + 1} of {current.length} · {NAMES[current[step] ?? ''] ?? ''}
       </p>
 
+      {bar}
       <ul className="flex flex-col">
         {rounds.map((r, i) => {
           const check = checks[i];
           const wrong = check && !check.ok;
           const text = (lines[i] ?? '').replace(/^(round|rnd|r)\s*\d+\s*:\s*/i, '');
+          const old = changed?.[r.line];
           return (
             <li
               key={i}
               onClick={() => selectRound(i)}
-              className={`flex cursor-pointer flex-col gap-2 rounded-lg px-4 py-3 ${i === sel ? 'bg-stone-200 dark:bg-stone-800' : 'border-b border-stone-200 dark:border-stone-800'
+              className={`flex cursor-pointer flex-col gap-2 rounded-lg px-4 py-3 ${i === sel
+                  ? 'bg-stone-200 dark:bg-stone-800'
+                  : old !== undefined
+                    ? 'bg-green-50 dark:bg-green-950/40'
+                    : 'border-b border-stone-200 dark:border-stone-800'
                 }`}
             >
               <div className="flex items-center gap-3">
                 <span className="w-10 text-stone-500 dark:text-stone-400">R{r.number}</span>
-                <span className="flex-1 font-mono text-sm">{text}</span>
+                <span className="flex-1 font-mono text-sm">
+                  {old !== undefined && <span className="block text-stone-400 line-through">{old}</span>}
+                  <span className={old !== undefined ? 'text-green-700 dark:text-green-400' : ''}>{text}</span>
+                </span>
                 {wrong && (
                   <span className="text-xs text-red-600 dark:text-red-400">
                     counts {check.actual}, says {check.expected}
