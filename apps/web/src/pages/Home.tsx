@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import HeroModel, { SAMPLE } from '../components/HeroModel';
 import { lessons } from '../foundations/lessons';
+import SamplePatterns from '../components/SamplePatterns';
 
 const STEPS = [
   { n: '1', title: 'Paste your pattern', text: 'Copy it from a blog, a PDF or your notes, or upload a .txt file.' },
@@ -73,6 +74,17 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Samples */}
+      <section>
+        <h2 className="text-2xl font-medium">Try a sample</h2>
+        <p className="mt-2 text-stone-500 dark:text-stone-400">
+          Ready-made patterns you can open in 3D right away. No sign-in needed.
+        </p>
+        <div className="mt-8">
+          <SamplePatterns />
+        </div>
       </section>
 
       {/* The pattern it needs */}

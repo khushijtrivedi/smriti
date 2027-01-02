@@ -1,10 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import PatternPreview from '../components/PatternPreview';
 import { useParsedPattern } from '../lib/useParsedPattern';
 import { authClient } from '../lib/auth-client';
 import { api } from '../lib/api';
 import AiConvert from '../components/AiConvert';
+import AiBar from '../components/AiBar';
+import SamplePatterns from '../components/SamplePatterns';
+import { findSample, SAMPLES } from '../lib/samples';
+import AiSampleNote from '../components/AiSampleNote';
 
 const DRAFT_KEY = 'smriti-draft';
 const PLACEHOLDER = `R1: 6 sc in magic ring (6)
@@ -20,7 +24,10 @@ function readDraft(): string {
 }
 
 export default function Upload() {
-  const [text, setText] = useState(readDraft);
+  // Opened from a sample card (/upload?sample=bunny): start with that sample, otherwise the saved draft
+  const [text, setText] = useState(
+    () => findSample(new URLSearchParams(window.location.search).get('sample'))?.text ?? readDraft(),
+  );
   const { parts, error } = useParsedPattern(text);
   const [searchParams] = useSearchParams();
   const openId = searchParams.get('id');
@@ -30,6 +37,10 @@ export default function Upload() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<string | null>(null); // id of the saved pattern
   const [saveError, setSaveError] = useState<string | null>(null);
+  // What was in the box before a sample replaced it, so it can be brought back
+  const [undo, setUndo] = useState<{ text: string; name: string } | null>(null);
+  // the AI bar's last reply, and the text before it changed the pattern (for undo and the green highlight)
+  const [aiNote, setAiNote] = useState<{ question: string; reply: string; before: string | null } | null>(null);
 
   // Keep the draft in this browser so a refresh doesn't lose it
   useEffect(() => {
@@ -56,9 +67,45 @@ export default function Upload() {
   const mistakes = parts.flatMap((p) => p.checks.filter((c) => !c.ok).map((c) => ({ part: p, check: c })));
   const ready = !error && parts.length > 0;
 
+  // rounds the AI just changed: same number of lines, different text → show the old line struck through
+  const changed = useMemo(() => {
+    if (!aiNote?.before) return undefined;
+    const before = aiNote.before.split('\n');
+    const now = text.split('\n');
+    if (before.length !== now.length) return undefined; // a full conversion, not a fix
+    const out: Record<number, string> = {};
+    now.forEach((line, i) => {
+      if (line.trim() !== before[i].trim()) out[i + 1] = before[i].trim().replace(/^(round|rnd|r)\s*\d+\s*:\s*/i, '');
+    });
+    return out;
+  }, [aiNote, text]);
+
+  const aiBar = text.trim() ? (
+    <AiBar
+      text={text}
+      state={error ? 'unreadable' : mistakes.length ? 'wrong' : 'ok'}
+      note={aiNote && { question: aiNote.question, reply: aiNote.reply, canUndo: aiNote.before !== null }}
+      onResult={(question, reply, pattern) => {
+        if (pattern) {
+          setAiNote({ question, reply, before: text });
+          setText(pattern);
+          setSaved(null);
+        } else {
+          setAiNote({ question, reply, before: null });
+        }
+      }}
+      onUndo={() => {
+        if (aiNote?.before) setText(aiNote.before);
+        setAiNote(null);
+      }}
+      onClose={() => setAiNote(null)}
+    />
+  ) : null;
+
   async function handleFile(file: File) {
     setText(await file.text());
     setSaved(null);
+    setAiNote(null);
   }
 
   async function handleSave() {
@@ -85,12 +132,46 @@ export default function Upload() {
           For a pattern with parts, put a heading above each one, like <span className="font-mono">Petal (make 5):</span>
         </p>
 
+        <div className="mt-4">
+          <SamplePatterns
+            compact
+            onPick={(s) => {
+              // Only offer undo if it replaced the user's own text, not another sample
+              const own = text.trim() && !SAMPLES.some((x) => x.text === text);
+              setUndo(own ? { text, name: s.name } : null);
+              setText(s.text);
+              setTitle(s.name);
+              setSaved(null);
+              setAiNote(null);
+            }}
+          />
+          {undo && (
+            <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
+              Loaded {undo.name}.{' '}
+              <button
+                onClick={() => {
+                  setText(undo.text);
+                  setTitle('');
+                  setUndo(null);
+                  setSaved(null);
+                }}
+                className="underline underline-offset-4"
+              >
+                Undo
+              </button>
+            </p>
+          )}
+        </div>
+
+        <AiSampleNote text={text} />
         <textarea
           id="pattern-text"
           value={text}
           onChange={(e) => {
             setText(e.target.value);
             setSaved(null);
+            setUndo(null);
+            setAiNote(null);
           }}
           placeholder={PLACEHOLDER}
           spellCheck={false}
@@ -116,6 +197,7 @@ export default function Upload() {
               onClick={() => {
                 setText('');
                 setSaved(null);
+                setAiNote(null);
               }}
               className="text-sm text-stone-500 underline underline-offset-4 dark:text-stone-400"
             >
@@ -186,10 +268,13 @@ export default function Upload() {
 
       <div className="min-w-0">
         {ready ? (
-          <PatternPreview parts={parts} text={text} />
+          <PatternPreview parts={parts} text={text} bar={aiBar} changed={changed} />
         ) : (
-          <div className="grid aspect-square w-full place-items-center rounded-2xl border border-dashed border-stone-300 text-stone-500 dark:border-stone-700 dark:text-stone-400">
-            Your 3D preview shows up here.
+          <div className="flex flex-col gap-4">
+            <div className="grid aspect-square w-full place-items-center rounded-2xl border border-dashed border-stone-300 text-stone-500 dark:border-stone-700 dark:text-stone-400">
+              Your 3D preview shows up here.
+            </div>
+            {aiBar}
           </div>
         )}
       </div>

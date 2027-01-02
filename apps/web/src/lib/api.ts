@@ -20,6 +20,10 @@ export interface ImportResult {
   errors: string[];
   attempts: number;
 }
+export interface AskReply {
+  reply: string;
+  result: ImportResult | null;
+}
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`/api${path}`, {
@@ -44,4 +48,8 @@ export const api = {
   getShared: (slug: string) => request<SharedPattern>(`/share/${slug}`),
   importPattern: (text: string) =>
     request<ImportResult>('/import', { method: 'POST', body: JSON.stringify({ text }) }),
+  ask: (message: string, pattern: string) =>
+    request<AskReply>('/chat', { method: 'POST', body: JSON.stringify({ message, pattern }) }),
+  fixPattern: (pattern: string) =>
+    request<ImportResult>('/fix', { method: 'POST', body: JSON.stringify({ pattern }) }),
 };

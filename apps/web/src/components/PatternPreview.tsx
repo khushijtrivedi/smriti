@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Part } from '@smriti/parser';
 import type { ParsedPart } from '../lib/useParsedPattern';
 import PatternViewer from './PatternViewer';
@@ -9,8 +9,9 @@ const partLabel = (p: Part) => `${p.name ?? 'Pattern'}${p.make > 1 ? ` ×${p.mak
 const tab = (selected: boolean) =>
   `rounded-full px-4 py-1.5 text-sm ${selected ? 'bg-stone-800 text-stone-50 dark:bg-stone-100 dark:text-stone-900' : 'border border-stone-300 dark:border-stone-700'}`;
 
-// The 3D side: part tabs + the assembled piece or one part round by round
-export default function PatternPreview({ parts, text }: { parts: ParsedPart[]; text: string }) {
+type Props = { parts: ParsedPart[]; text: string; bar?: ReactNode; changed?: Record<number, string> };
+
+export default function PatternPreview({ parts, text, bar, changed }: Props) {
   const [view, setView] = useState<number | 'assembled' | null>(null);
   const textLines = text.split('\n');
 
@@ -41,7 +42,10 @@ export default function PatternPreview({ parts, text }: { parts: ParsedPart[]; t
       )}
 
       {active === 'assembled' ? (
-        <AssembledView parts={parts} />
+        <>
+          <AssembledView parts={parts} />
+          {bar}
+        </>
       ) : (
         part && (
           <PatternViewer
@@ -49,6 +53,8 @@ export default function PatternPreview({ parts, text }: { parts: ParsedPart[]; t
             rounds={part.rounds}
             checks={part.checks}
             lines={part.rounds.map((r) => textLines[r.line - 1]?.trim() ?? '')}
+            bar={bar}
+            changed={changed}
           />
         )
       )}
